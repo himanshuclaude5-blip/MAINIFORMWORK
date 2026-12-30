@@ -1,5 +1,8 @@
 """Shared header, footer and page building blocks."""
+import re
 from html import escape
+
+from gallery_captions import CAPTIONS
 
 # Photos are stored in the project, in the same year/month folders WordPress used.
 ASSETS = "assets/"
@@ -60,14 +63,15 @@ def _nav(current):
     for label, target in MENU:
         if target == "mega":
             slugs = [s for _, group in PRODUCT_GROUPS for s, _ in group]
-            here = " is-here" if current in slugs else ""
+            here = " is-here" if current in slugs + ["products"] else ""
             columns = "".join(
                 f'<div><p class="mega__title">{title}</p><ul>'
                 + "".join(_link(s, n, current) for s, n in group)
                 + "</ul></div>"
                 for title, group in PRODUCT_GROUPS)
             items.append(f'<li class="drop drop--mega{here}"><button type="button" aria-expanded="false">'
-                         f'{label}</button><div class="drop__menu">{columns}</div></li>')
+                         f'{label}</button><div class="drop__menu">{columns}'
+                         f'<ul class="mega__all">{_link("products", "View all products", current)}</ul></div></li>')
         elif isinstance(target, list):
             here = " is-here" if current in [s for s, _ in target] else ""
             links = "".join(_link(s, n, current) for s, n in target)
@@ -87,7 +91,7 @@ def _footer():
                ("gallery", "Gallery"), ("case-studies", "Case studies"), ("blog", "Blog"),
                ("careers", "Careers")]
     services = dict(MENU)["Services"]
-    products = PRODUCT_GROUPS[0][1] + PRODUCT_GROUPS[1][1][:3]
+    products = [("products", "All products")] + PRODUCT_GROUPS[0][1] + PRODUCT_GROUPS[1][1][:3]
     return f'''<footer class="footer">
     <div class="wrap footer__grid">
       {column("Company", company)}
@@ -125,6 +129,7 @@ def document(page):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{page["title"]}</title>
   <meta name="description" content="{escape(page["description"])}">
+  <link rel="icon" href="{ASSETS}favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -134,7 +139,7 @@ def document(page):
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <div class="topbar">
+  <section class="topbar" aria-label="Contact details">
     <div class="wrap topbar__row">
       <p>Formwork &amp; scaffolding for more than 35 years</p>
       <ul>
@@ -142,12 +147,17 @@ def document(page):
         <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
       </ul>
     </div>
-  </div>
+  </section>
 
   <header class="header">
     <div class="wrap header__bar">
       <a class="logo" href="index.html">
         <img src="{ASSETS}2023/10/ajay-maini-logo-2.svg" alt="MAINI, your partner in progress" width="117" height="60">
+      </a>
+
+      <a class="header__call" href="{PHONE_LINK}" aria-label="Call {PHONE}">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.600 21 3 13.400 3 4c0-.6.4-1 1-1h3.500c.6 0 1 .4 1 1 0 1.3.2 2.500.6 3.600.1.3 0 .7-.2 1z"/></svg>
+        Call
       </a>
 
       <button class="burger" type="button" aria-expanded="false" aria-controls="nav">
@@ -192,10 +202,11 @@ def hero(title, lead, crumb, photo=None, alt="", quote=None, fit="cover", focus=
     picture = (f'<figure class="phero__media phero__media--{fit}"{aim}>{img(photo, alt, eager=True)}</figure>'
                if photo else "")
     solo = "" if photo else " phero__grid--solo"
+    trail = '<a href="products.html">Products</a>' if crumb == "Products" and title != "Products" else crumb
     return f'''<section class="phero">
   <div class="wrap phero__grid{solo}">
     <div>
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>{crumb}</span></nav>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>{trail}</span></nav>
       <h1>{title}</h1>
       <p class="phero__lead">{lead}</p>
       {button}
@@ -207,6 +218,13 @@ def hero(title, lead, crumb, photo=None, alt="", quote=None, fit="cover", focus=
 
 def section(inner, title="", eyebrow="", intro="", tint=False):
     head = ""
+    if not title:
+        # Card grids use h3, so give screen readers the h2 that sits above them.
+        for marker, label in (('class="features"', "Key features"), ('class="parts"', "Components"),
+                              ('class="steps', "Steps")):
+            if marker in inner:
+                head = f'<h2 class="sr">{label}</h2>'
+                break
     if title:
         kicker = f'<p class="eyebrow">{eyebrow}</p>' if eyebrow else ""
         text = f'<p class="lead">{intro}</p>' if intro else ""
@@ -242,13 +260,14 @@ def split(title, paragraphs, photo, alt, bullets=None, eyebrow="", tint=False, f
 
 
 def parts(items):
-    """Component cards: (name, photo, description, [sizes])."""
+    """Component cards: (name, photo or None, description, [sizes])."""
     cards = []
     for name, photo, text, sizes in items:
         chips = ""
         if sizes:
             chips = '<ul class="chips" aria-label="Sizes">' + "".join(f"<li>{s}</li>" for s in sizes) + "</ul>"
-        cards.append(f'<li><div class="part__photo">{img(photo, name)}</div>'
+        picture = f'<div class="part__photo">{img(photo, name)}</div>' if photo else ""
+        cards.append(f'<li>{picture}'
                      f'<div class="part__body"><h3>{name}</h3><p>{text}</p>{chips}</div></li>')
     return f'<ul class="parts">{"".join(cards)}</ul>'
 
@@ -261,11 +280,20 @@ def table(caption, headers, rows, note=""):
             f'<caption>{caption}</caption><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>{small}')
 
 
+def _stem(path):
+    return re.sub(r"-\d+x\d+(?=\.\w+$)", "", path)
+
+
+# A photo shown on a product page gets the same description it has in the gallery.
+_DESCRIBED = {_stem(path): text for path, text in CAPTIONS.items()}
+
+
 def shots(items, captions=True, fit="cover"):
     """Photo grid with lightbox: (thumbnail, full image, caption)."""
     cells = []
     for thumb, full, text in items:
         label = f"<figcaption>{text}</figcaption>" if captions and text else ""
+        text = _DESCRIBED.get(_stem(full), text)
         cells.append(f'<li><figure><a href="{ASSETS}{full}" data-lb data-caption="{escape(text)}">'
                      f'{img(thumb, text)}</a>{label}</figure></li>')
     return f'<ul class="shots shots--{fit}">{"".join(cells)}</ul>'

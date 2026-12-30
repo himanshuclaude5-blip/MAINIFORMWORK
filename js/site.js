@@ -7,7 +7,8 @@
 
   const box = document.createElement('dialog');
   box.className = 'lightbox';
-  box.innerHTML = `<img alt=""><div class="lightbox__bar"><p></p>
+  box.setAttribute('aria-label', 'Photo viewer');
+  box.innerHTML = `<img alt=""><div class="lightbox__bar"><p aria-live="polite"></p>
     <button type="button" data-step="-1" aria-label="Previous photo">←</button>
     <button type="button" data-step="1" aria-label="Next photo">→</button>
     <button type="button" data-close>Close</button></div>`;
@@ -54,6 +55,8 @@
     document.querySelectorAll('[data-group]').forEach((item) => {
       item.hidden = key !== 'all' && item.dataset.group !== key;
     });
+    const shown = document.querySelectorAll('[data-group]:not([hidden])').length;
+    document.querySelector('[data-filter-status]').textContent = `Showing ${shown} photos`;
   }));
 })();
 

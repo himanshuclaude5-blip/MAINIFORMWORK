@@ -1,10 +1,14 @@
 """Company, service, gallery, insight and contact pages."""
 import re
+from html import escape
+from pathlib import Path
 
+from gallery_captions import CAPTIONS
 from templates import (ASSETS, DOCS, EMAIL, PHONE, PHONE_LINK, PRODUCT_GROUPS, cta, facts, features, hero, page,
                        section, shots, split, ticks)
 
 PAGES = []
+_ROOT = Path(__file__).parent / ASSETS
 
 # ---------------------------------------------------------------- about
 PAGES.append(page(
@@ -12,7 +16,7 @@ PAGES.append(page(
     "For over 35 years, MAINI Scaffold Systems and MAINI Construction Equipments have supplied formwork and scaffolding.",
     hero("Ajay Maini Group",
          "For more than 35 years, MAINI Scaffold Systems and Maini Construction Equipments Pvt. Ltd. have been "
-         "names to know in scaffolding and formwork.", "About", "2023/10/1.png",
+         "names to know in scaffolding and formwork.", "About", "2023/10/1.jpg",
          "MAINI factories, office and design team"),
     facts([("35+", "Years in scaffolding and formwork"), ("2008", "Aluminium formwork launched"),
            ("100+", "Active aluminium formwork sites"), ("R&amp;D", "In-house research and development team")]),
@@ -27,7 +31,7 @@ PAGES.append(page(
           ["We also specialise in steel access scaffolding, steel formwork and centring, steel wall forms and "
            "hardware, scaffolding for industrial and boiler maintenance, and special shuttering for silos and "
            "chimneys."],
-          "2023/07/website-collage-1.png", "Collage of MAINI projects", tint=True, fit="contain",
+          "2023/07/website-collage-1.jpg", "Collage of MAINI projects", tint=True, fit="contain",
           bullets=["Well-equipped production infrastructure", "Manufacturing to international standards",
                    "Strict quality requirements", "Research and development for ongoing innovation",
                    "Customer-focused, end-to-end solutions", "On-time delivery and proven dependability"]),
@@ -77,7 +81,7 @@ PAGES.append(page(
     "design", "Design Service",
     "Formwork and scaffolding planning with MAINI's in-house 3D software.",
     hero("Design", "Fast, professional planning of formwork and scaffolding with MAINI software, our in-house "
-         "3D platform.", "Services", "2023/09/3.png", "Boiler scaffold design drawings", quote="Design service", fit="contain"),
+         "3D platform.", "Services", "2023/09/4.jpg", "Completed boiler access scaffold", quote="Design service"),
     section(features([
         ("From basements to industry", "Walls, slabs, platforms and scaffolding, for simple and complicated "
                                        "buildings."),
@@ -145,7 +149,7 @@ _INFRA = ["19-1", "19", "20-1", "20-2", "20-3", "20-4", "20-5", "20-6", "20-7", 
           "23-16", "23"]
 _BOILER = ["2023/07/WhatsApp-Image-2023-07-17-at-4.04.54-PM-1-300x300.jpeg",
            "2023/07/WhatsApp-Image-2023-07-17-at-4.04.54-PM-300x300.jpeg",
-           "2023/09/4-300x300.png", "2023/09/Boiler-scaffolding-scaled-300x300.jpg"]
+           "2023/09/4-300x300.png"]
 _SCAFFOLD = [f"2023/09/{n}-1.jpg" for n in (6, 5, 4, 2, 3, 1)]
 
 _S = "WhatsApp-Image-2021-04-17-at-11.26."
@@ -156,9 +160,9 @@ _GENERAL = [f"2023/04/{n}" for n in (
     "13-550x550.jpg 7-1-3-550x550.jpg 1-5-550x550.jpg 2-3-550x550.jpg 3-2-550x550.jpg 4-1-550x550.jpg "
     "q-550x550.jpg s-550x550.jpg IMG-20190206-WA0013-550x550.jpg IMG-20181118-WA0015-550x550.jpg "
     "IMG-20190119-WA0046-550x550.jpg IMG-20181023-WA0041-550x550.jpg IMG-20160629-WA0015-550x550.jpg "
-    "My-home-Bhooja-1-550x550.jpg 1-copy-550x550.jpg n.jpg presidential-tower3-550x550.jpg Greenage-550x550.gif "
+    "Greenage-550x550.gif "
     "y-550x550.jpg s-1-1-550x550.jpg").split()]
-_GENERAL += [f"2023/07/gallery{n}.jpg" for n in ("5", "1", "2", "3", "4.1")]
+_GENERAL += [f"2023/07/gallery{n}.jpg" for n in ("5", "2", "3", "4.1")]
 _GENERAL += [f"2023/04/{_S}{n}.jpeg" for n in (
     "22-AM-2-491x550", "22-AM-1-2-491x550", "22-AM-1-1-491x550", "23-AM-2-550x550", "24-AM-1-491x550",
     "25-AM-1-2-550x450", "25-AM-550x450", "25-AM-1-1-550x450")]
@@ -166,7 +170,15 @@ _GENERAL += [f"2023/04/{_S}{n}.jpeg" for n in (
 
 def _full(path):
     """WordPress thumbnail name -> original upload."""
-    return re.sub(r"-\d+x\d+(?=\.\w+$)", "", path)
+    full = re.sub(r"-\d+x\d+(?=\.\w+$)", "", path)
+    # Heavy PNG originals were saved as JPG.
+    return full if (_ROOT / full).exists() else re.sub(r"\.png$", ".jpg", full)
+
+
+def _tile(path):
+    """The small copy of a gallery photo, where one was made."""
+    small = "thumbs/" + re.sub(r"\.\w+$", ".jpg", path)
+    return small if (_ROOT / small).exists() else path
 
 
 _GROUPS = [
@@ -183,11 +195,15 @@ def _gallery():
     buttons = '<button type="button" data-filter="all" aria-pressed="true">All</button>' + "".join(
         f'<button type="button" data-filter="{key}" aria-pressed="false">{label}</button>'
         for key, label, _ in _GROUPS)
-    cells = "".join(
-        f'<li data-group="{key}"><a href="{ASSETS}{_full(p)}" data-thumb="{ASSETS}{p}" data-lb data-caption="{label}">'
-        f'<img src="{ASSETS}{p}" alt="{label} photo {n}" loading="lazy"></a></li>'
-        for key, label, items in _GROUPS for n, p in enumerate(items, 1))
-    return f'<div class="filters" role="group" aria-label="Filter photos">{buttons}</div><ul class="masonry">{cells}</ul>'
+    cells = []
+    for key, label, items in _GROUPS:
+        for n, photo in enumerate(items, 1):
+            text = escape(CAPTIONS.get(photo, f"{label} photo {n}"))
+            cells.append(f'<li data-group="{key}"><a href="{ASSETS}{_full(photo)}" data-thumb="{ASSETS}{_tile(photo)}" data-lb '
+                         f'data-caption="{text}"><img src="{ASSETS}{_tile(photo)}" alt="{text}" loading="lazy"></a></li>')
+    cells = "".join(cells)
+    return (f'<div class="filters" role="group" aria-label="Filter photos">{buttons}</div>'
+            f'<p class="sr" role="status" data-filter-status></p><ul class="masonry">{cells}</ul>')
 
 
 PAGES.append(page(
@@ -269,9 +285,10 @@ PAGES.append(page(
          "touch.", "Careers"),
     section(f'''<div class="formwrap">
   <form class="form" data-mail="{EMAIL}" data-subject="Job application">
-    <label>Full name<input name="Name" required autocomplete="name"></label>
-    <label>Phone<input name="Phone" type="tel" required autocomplete="tel"></label>
-    <label>Email<input name="Email" type="email" required autocomplete="email"></label>
+    <p class="form__note form__wide">Fields marked <b class="req">*</b> are required.</p>
+    <label><span>Full name <b class="req" aria-hidden="true">*</b></span><input name="Name" required autocomplete="name"></label>
+    <label><span>Phone <b class="req" aria-hidden="true">*</b></span><input name="Phone" type="tel" required autocomplete="tel"></label>
+    <label><span>Email <b class="req" aria-hidden="true">*</b></span><input name="Email" type="email" required autocomplete="email"></label>
     <label>Position of interest<input name="Position" placeholder="For example, civil engineer"></label>
     <label>Years of experience<input name="Experience" inputmode="numeric"></label>
     <label class="form__wide">Key skills<textarea name="Key skills" rows="4"></textarea></label>
@@ -294,13 +311,14 @@ PAGES.append(page(
     hero("Contact us", "Tell us what you’re building and we’ll help you choose the right system.", "Contact"),
     section(f'''<div class="formwrap">
   <form class="form" data-mail="{EMAIL}" data-subject="Website enquiry">
-    <label>Full name<input name="Name" required autocomplete="name"></label>
+    <p class="form__note form__wide">Fields marked <b class="req">*</b> are required.</p>
+    <label><span>Full name <b class="req" aria-hidden="true">*</b></span><input name="Name" required autocomplete="name"></label>
     <label>Company<input name="Company" autocomplete="organization"></label>
-    <label>Phone<input name="Phone" type="tel" required autocomplete="tel"></label>
-    <label>Email<input name="Email" type="email" required autocomplete="email"></label>
+    <label><span>Phone <b class="req" aria-hidden="true">*</b></span><input name="Phone" type="tel" required autocomplete="tel"></label>
+    <label><span>Email <b class="req" aria-hidden="true">*</b></span><input name="Email" type="email" required autocomplete="email"></label>
     <label class="form__wide">I’m interested in<select name="Interest"><option value="">General enquiry</option>
       {"".join(f"<option>{n}</option>" for n in _ABOUT)}</select></label>
-    <label class="form__wide">Project details<textarea name="Message" rows="5" required></textarea></label>
+    <label class="form__wide"><span>Project details <b class="req" aria-hidden="true">*</b></span><textarea name="Message" rows="5" required></textarea></label>
     <button class="btn btn--primary" type="submit">Prepare enquiry email</button>
     <p class="form__status form__wide" role="status"></p>
   </form>

@@ -1,5 +1,7 @@
 """Product and solution pages. All facts come from the current mainiformwork.com."""
-from templates import (ASSETS, DOCS, cta, facts, features, hero, logos, page, parts, related, section, shots,
+import re
+
+from templates import (ASSETS, DOCS, PRODUCT_GROUPS, cta, facts, features, hero, logos, page, parts, related, section, shots,
                        split, table, ticks)
 
 PAGES = []
@@ -123,23 +125,23 @@ PAGES.append(page(
          "Press-bent section or back-to-back angles with flanges, to carry steel battens.", ["0.9 m", "1.25 m", "1.8 m", "2.5 m"]),
         ("Steel batten", P + "product_img26-300x80-1.png",
          "Light, non-slip working surface for use with Omega transoms.", ["2.5 × 0.23 m", "1.8 × 0.23 m", "1.25 × 0.23 m"]),
-        ("Fixed base plate", "2023/09/0004_MAINI-FIXED-PLATE-300x300.jpg",
+        ("Fixed base plate", P + "product_img23.png",
          "150 × 150 × 5 or 6 mm flat with a welded pipe or pin to take verticals and spread the load evenly.", []),
         ("Stirrup / fork head", P + "product_img21-158x300-1.png",
          "32 or 36 mm rolled thread, adjustable 225, 350 or 450 mm, to take a steel or timber runner. Also with "
          "hollow tube.", []),
-        ("Adjustable base plate", P + "product_img23.png",
+        ("Adjustable base plate", None,
          "150 × 150 × 5 or 6 mm plate with 32 or 36 mm rolled thread, adjustable 225, 350 or 450 mm, for a stable "
          "and level base.", []),
-        ("Spigot", "2023/09/0003_MAINI-SPIGOT.jpg",
+        ("Spigot", None,
          "250 or 300 mm round tube that joins cuplock standards vertically.", []),
         ("Edge support frame", P + "product_img29-300x188-1.png",
          "Supports decking or formwork at edges, with jack positions at 1.2, 1.25 and 1.3 m from the standard.", []),
         ("Beam bracket", P + "product_img30-300x179-1.png",
          "Supports beam formwork from slab support standards, taking jacks or fork heads.", []),
-        ("Cantilever bracket", "2023/09/0006_RINGLOCK-CANTILEVER-BRACKET.jpg",
+        ("Cantilever bracket", None,
          "Extends a platform beyond the line of the standards.", []),
-        ("Access staircase", P + "29097602_random4_2021_1663-240x300.png",
+        ("Access staircase", "2023/09/4-1.jpg",
          "Each flight rises 1.5 m and hooks firmly to the cuplock frame. Add frames and bracing for height.", []),
     ]), "Components", "System parts", tint=True),
     related(["quickwedge-scaffolding", "ring-lock", "h-frames"]),
@@ -250,7 +252,7 @@ PAGES.append(page(
     hero("Decking system",
          "Lightweight aluminium slab decking with a drophead that lets you strike early and move panels and beams "
          "straight on to the next pour.", "Products", P + "PRODUCT-OVERVIEW-2-300x300.png",
-         "Decking system with dropheads on props", quote="Decking system"),
+         "Decking system with dropheads on props", quote="Decking system", fit="contain"),
     facts([("1 day", "Early striking, subject to slab and concrete strength"), ("15 kg", "No component weighs more"),
            ("0.29", "Props per m² of slab"), ("150 kg/m²", "Safe working load of decking platform")]),
     section(features([
@@ -262,8 +264,9 @@ PAGES.append(page(
         ("Cantilevers", "The 375 mm main beam gives a cantilever of about 1.30 m."),
         ("Safe edges", "Decking platforms with foldable handrail frames are placed using the MSH shuttering aid."),
     ])),
-    section(shots([(P + f"PRODUCT-OVERVIEW-{n}-300x300.png", P + f"PRODUCT-OVERVIEW-{n}-300x300.png",
-                    "Decking system on display") for n in (1, 2)]
+    section(shots([(P + f"PRODUCT-OVERVIEW-{n}-300x300.png", P + f"PRODUCT-OVERVIEW-{n}-300x300.png", text)
+                   for n, text in ((1, "Decking panels on red props at an exhibition stand"),
+                                   (2, "Underside of the aluminium deck with MAINI beams and drophead props"))]
                   + [("2023/09/image.jpg", "2023/09/image.jpg", "Decking beam and drophead components")],
                   captions=False), "The system", tint=True),
     related(["table-form", "metriforms", "props-and-spans"]),
@@ -277,8 +280,8 @@ PAGES.append(page(
     hero("Column formwork",
          "Foldable, movable column forms with an access platform, integrated ladders and safety cage. Four "
          "identical panels with articulated links assemble like a windmill.",
-         "Products", "2023/01/product_img66-removebg-preview.png", "Column formwork panels",
-         quote="Column formwork", fit="contain"),
+         "Products", "2023/04/column-formwork-site.jpg", "Column formwork clamped in place on a floor being built",
+         quote="Column formwork"),
     facts([("270 / 360 cm", "Standard panel heights"), ("60 / 120 cm", "Extension panels"),
            ("30 cm", "Height adjustment steps")]),
     section(features([
@@ -289,10 +292,10 @@ PAGES.append(page(
     ])),
     split("Safety built in",
           ["Integral concreting platforms with guard rails and ladders remove the need for separate access."],
-          "2022/12/product_img66-1.jpg", "Plan drawings of column formwork panel arrangements",
+          "2023/09/0001_Layer-14.jpg", "Tall steel formwork with its support framework in the factory",
           bullets=["Forms that can be worked from one side, for edge and corner columns",
                    "Robust assemblies with a simple method that crews learn quickly",
-                   "Minimal need for power tools"], tint=True, fit="contain"),
+                   "Minimal need for power tools"], tint=True),
     section(shots([("2022/12/product_img65-300x405.jpg", "2022/12/product_img65.jpg",
                     "Column formwork features and benefits sheet")], fit="contain"), "Data sheet", "Download"),
     related(["aluminium-formwork", "table-form", "decking-system"]),
@@ -317,8 +320,6 @@ PAGES.append(page(
         ["Drophead", "For 38 mm and 70 mm deep beams"],
         ["Universal panels, 38 or 70 mm deep, 2 mm (14 g) sheet", "1155 × 600, 1150 × 300, 900 × 600, 900 × 300 mm"],
         ["Adjuster panels, 38 or 70 mm deep, 2 mm (14 g) sheet", "1150 × 400, 900 × 400, 600 × 400 mm"]]), tint=True),
-    section(shots([("2022/12/product_img52-300x76.jpg", "2022/12/product_img52.jpg",
-                    "Metriform beam, drophead and how striking works")], fit="contain"), "How the drophead works"),
     related(["decking-system", "props-and-spans", "table-form"]),
     cta(about="Metriforms and dropheads"),
 ))
@@ -385,12 +386,11 @@ PAGES.append(page(
     "MAINI standard and transition rebar couplers with self-aligning taper threads.",
     hero("Rebar couplers",
          "Self-aligning taper-threaded couplers that let spliced bars behave as one continuous bar in tension, "
-         "compression and stress reversal.", "Products", "2023/01/thumb38-e1674462720642.png",
-         "Threaded rebar couplers", quote="Rebar couplers", fit="contain"),
+         "compression and stress reversal.", "Products", quote="Rebar couplers"),
     section(parts([
-        ("Standard coupler", "2023/01/thumb37-e1674462545718.png",
+        ("Standard coupler", None,
          "Splices bars of the same diameter where one bar is free to move and rotate.", []),
-        ("Transition coupler", "2023/01/thumb38-e1674462720642.png",
+        ("Transition coupler", None,
          "Splices bars of different diameters where one bar can be rotated.", []),
     ])),
     section(features([
@@ -422,7 +422,7 @@ PAGES.append(page(
     "Access scaffold systems for 25 MW to 800 MW boilers, with erection, dismantling and supervision.",
     hero("Boiler maintenance",
          "Access scaffolding planned, designed, manufactured and supplied for boiler work, with erection, "
-         "dismantling and supervision.", "Services", "2023/09/2.png", "Boiler scaffold with the project team",
+         "dismantling and supervision.", "Services", "2023/09/2.jpg", "Boiler scaffold with the project team",
          quote="Boiler maintenance"),
     facts([("25–800 MW", "Boiler capacities covered"), ("4", "Industries: power, cement, oil and gas, buildings")]),
     section(features([
@@ -430,9 +430,9 @@ PAGES.append(page(
         ("Erection and dismantling", "We take on complete jobs, including materials."),
         ("Supervision", "We can also supervise your crews as they erect and dismantle."),
     ])),
-    section(shots([(f"2023/09/{n}.png", f"2023/09/{n}.png", c) for n, c in [
+    section(shots([(f"2023/09/{n}.jpg", f"2023/09/{n}.jpg", c) for n, c in [
         (1, "Factory trial assembly of a boiler scaffold"), (2, "Boiler scaffolding system handover"),
-        (3, "Boiler scaffold drawings"), (4, "Completed boiler access scaffold")]]), "Our work", tint=True),
+        (4, "Completed boiler access scaffold")]]), "Our work", tint=True),
     section(logos([("2023/09/2-2.png", "BHEL"), ("2023/09/3-2.png", "NTPC"), ("2023/09/4-2.png", "NCC Limited"),
                    ("2023/09/1-2.png", "NLC India"), ("2023/10/nspcl-270x90.png", "NSPCL")]),
             "Energy sector clients", "Clients"),
@@ -472,4 +472,46 @@ PAGES.append(page(
         f'<img src="{ASSETS}2023/09/{f}.jpg" alt="{t}" loading="lazy"></a><div><h3>{t}</h3><p>{d}</p></div></li>'
         for f, t, d in _STEPS) + "</ol>", "From yard to site, step by step", "Process", tint=True),
     cta("Have used panels in your yard?", "Send us your inventory and new drawings.", about="Panel refurbishment"),
+))
+
+
+# ---------------------------------------------------------------- products overview
+_SUMMARIES = {
+    "infrastructure-formwork": "Special formwork for bridges, tunnels, dams and metro work.",
+    "aluminium-formwork": "Walls, slabs, columns, beams and stairs cast in one operation.",
+    "table-form": "Pre-assembled slab bays for fast, repetitive floors.",
+    "column-formwork": "Foldable, movable column forms with access platform and safety cage.",
+    "decking-system": "Aluminium slab decking with dropheads that strike after one day.",
+    "metriforms": "Floor and wall formwork with early-striking dropheads.",
+    "cuplock-scaffolding": "Fast, versatile scaffolding with single-action node locking.",
+    "quickwedge-scaffolding": "Standards, ledgers and braces joined by wedge fixing.",
+    "ring-lock": "Hot-dip galvanised modular system for heavy-duty access and support.",
+    "h-frames": "Welded frames and APS units for access and support staging.",
+    "props-and-spans": "Adjustable steel props and spans, with load tables.",
+    "rebar-couplers": "Standard and transition couplers with self-aligning taper threads.",
+    "accessories": "Steel trestles, stillages, castor wheels, base plates and more.",
+}
+
+
+def _catalog(group):
+    """Cards for one product group, each using that product page's banner photo."""
+    by_file = {pg["file"]: pg["body"] for pg in PAGES}
+    cards = []
+    for slug, name in group:
+        banner = re.search(
+            r'phero__media--(\w+)"(?: style="--focus: ([^"]*)")?><img src="([^"]+)"', by_file[f"{slug}.html"])
+        fit, focus, photo = banner.groups() if banner else ("cover", None, None)
+        aim = f' style="--focus: {focus}"' if focus else ""
+        picture = f'<img src="{photo}" alt="" loading="lazy">' if photo else ""
+        cards.append(f'<li><a class="catalog__{fit}" href="{slug}.html"{aim}>{picture}'
+                     f'<div><h3>{name}</h3><p>{_SUMMARIES[slug]}</p></div></a></li>')
+    return f'<ul class="catalog">{"".join(cards)}</ul>'
+
+
+PAGES.append(page(
+    "products", "Formwork and Scaffolding Products",
+    "All MAINI formwork, scaffolding, supports and accessories in one place.",
+    hero("Products", "Formwork, scaffolding and the parts that support them, designed and made by MAINI.", "Products"),
+    *[section(_catalog(group), title, tint=n == 1) for n, (title, group) in enumerate(PRODUCT_GROUPS)],
+    cta(about=""),
 ))

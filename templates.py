@@ -129,7 +129,7 @@ def document(page):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{page["title"]}</title>
   <meta name="description" content="{escape(page["description"])}">
-  <link rel="icon" href="{ASSETS}favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="{ASSETS}favicon.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -152,7 +152,7 @@ def document(page):
   <header class="header">
     <div class="wrap header__bar">
       <a class="logo" href="index.html">
-        <img src="{ASSETS}2023/10/ajay-maini-logo-2.svg" alt="MAINI, your partner in progress" width="117" height="60">
+        <img src="{ASSETS}maini-logo.png" alt="MAINI" width="113" height="60">
       </a>
 
       <a class="header__call" href="{PHONE_LINK}" aria-label="Call {PHONE}">

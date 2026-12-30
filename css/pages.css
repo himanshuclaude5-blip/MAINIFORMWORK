@@ -158,6 +158,10 @@ tbody tr:nth-child(even) { background: var(--tint); }
 .form textarea { resize: vertical; }
 .form button { justify-self: start; cursor: pointer; border: 0; }
 .form__status { margin: 0; font-size: .95rem; color: var(--muted); }
+.form__status.is-error { color: var(--error); font-weight: 700; }
+.form button:disabled { opacity: .6; cursor: progress; }
+/* Spam trap field, kept out of sight and out of the tab order. */
+.form__trap { position: absolute; left: -9999px; }
 .aside { padding: 1.8rem; background: var(--tint); border-radius: var(--radius); }
 .aside h2 { font-size: 1.3rem; }
 .aside p:last-child { margin: 0; }

@@ -1,4 +1,4 @@
-// Lightbox, gallery filters and the enquiry forms.
+// Lightbox, gallery filters and the enquiry and careers forms.
 
 // ---- lightbox ----
 (() => {
@@ -60,20 +60,41 @@
   }));
 })();
 
-// ---- forms: there is no server yet, so they prepare an email in the visitor's mail app ----
+// ---- forms: send.php emails them, so the page stays put and reports the result ----
 (() => {
   document.querySelectorAll('form[data-mail]').forEach((form) => {
     const about = new URLSearchParams(location.search).get('about');
     const select = form.querySelector('select[name="Interest"]');
     if (about && select) select.value = [...select.options].some((o) => o.text === about) ? about : '';
 
-    form.addEventListener('submit', (e) => {
+    const button = form.querySelector('button[type="submit"]');
+    const status = form.querySelector('.form__status');
+    const file = form.querySelector('input[type="file"]');
+    const say = (message, failed) => {
+      status.textContent = message;
+      status.classList.toggle('is-error', Boolean(failed));
+    };
+
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const lines = [...new FormData(form)].filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`);
-      const subject = `${form.dataset.subject}${select && select.value ? ` - ${select.value}` : ''}`;
-      location.href = `mailto:${form.dataset.mail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
-      form.querySelector('.form__status').textContent =
-        `Your email app should now open with this message. It isn’t sent until you send it there. If nothing opens, email ${form.dataset.mail}.`;
+      if (file && file.files[0] && file.files[0].size > 5 * 1024 * 1024) {
+        say('Your CV must be 5 MB or smaller.', true);
+        return;
+      }
+      const data = new FormData(form);
+      button.disabled = true;
+      say('Sending…');
+      try {
+        const response = await fetch(form.getAttribute('action'), { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+        // A server without PHP, or an error page, is not JSON and lands in the catch.
+        const reply = await response.json();
+        if (reply.ok) form.reset();
+        say(reply.message, !reply.ok);
+      } catch {
+        say(`We couldn’t send this just now. Please email ${form.dataset.mail} instead.`, true);
+      } finally {
+        button.disabled = false;
+      }
     });
   });
 })();

@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Careers | MAINI Formwork</title>
   <meta name="description" content="Send your CV to join the Ajay Maini Group.">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -29,7 +29,7 @@
   <header class="header">
     <div class="wrap header__bar">
       <a class="logo" href="index.html">
-        <img src="assets/2023/10/ajay-maini-logo-2.svg" alt="MAINI, your partner in progress" width="117" height="60">
+        <img src="assets/maini-logo.png" alt="MAINI" width="113" height="60">
       </a>
 
       <a class="header__call" href="tel:+911246944000" aria-label="Call +91 124 694 4000">
@@ -69,19 +69,22 @@
   </div>
 </section>
 <section class="section"><div class="wrap"><div class="head"><h2>Apply</h2></div><div class="formwrap">
-  <form class="form" data-mail="info@mcepl.com" data-subject="Job application">
+  <form class="form" action="send.php" method="post" enctype="multipart/form-data" data-mail="info@mcepl.com">
+    <input type="hidden" name="form" value="career">
+    <div class="form__trap" aria-hidden="true"><label>Leave this empty<input name="url_confirm" tabindex="-1" autocomplete="off"></label></div>
     <p class="form__note form__wide">Fields marked <b class="req">*</b> are required.</p>
     <label><span>Full name <b class="req" aria-hidden="true">*</b></span><input name="Name" required autocomplete="name"></label>
     <label><span>Phone <b class="req" aria-hidden="true">*</b></span><input name="Phone" type="tel" required autocomplete="tel"></label>
     <label><span>Email <b class="req" aria-hidden="true">*</b></span><input name="Email" type="email" required autocomplete="email"></label>
     <label>Position of interest<input name="Position" placeholder="For example, civil engineer"></label>
     <label>Years of experience<input name="Experience" inputmode="numeric"></label>
-    <label class="form__wide">Key skills<textarea name="Key skills" rows="4"></textarea></label>
-    <button class="btn btn--primary" type="submit">Prepare application email</button>
+    <label><span>CV, PDF or Word, up to 5 MB <b class="req" aria-hidden="true">*</b></span><input name="CV" type="file" required accept=".pdf,.doc,.docx"></label>
+    <label class="form__wide">Key skills<textarea name="Skills" rows="4"></textarea></label>
+    <button class="btn btn--primary" type="submit">Send application</button>
     <p class="form__status form__wide" role="status"></p>
   </form>
-  <aside class="aside"><h2>Attach your CV</h2><p>This opens your email app with your details filled in. Attach your
-  CV before sending.</p><p>Or email it directly to <a href="mailto:info@mcepl.com">info@mcepl.com</a>.</p></aside>
+  <aside class="aside"><h2>Prefer email?</h2><p>You can also send your CV directly to
+  <a href="mailto:info@mcepl.com">info@mcepl.com</a>.</p></aside>
 </div></div></section>
   </main>
 

@@ -284,19 +284,22 @@ PAGES.append(page(
     hero("Careers", "To join the Ajay Maini Group, send us your CV. If an open position matches it, we will be in "
          "touch.", "Careers"),
     section(f'''<div class="formwrap">
-  <form class="form" data-mail="{EMAIL}" data-subject="Job application">
+  <form class="form" action="send.php" method="post" enctype="multipart/form-data" data-mail="{EMAIL}">
+    <input type="hidden" name="form" value="career">
+    <div class="form__trap" aria-hidden="true"><label>Leave this empty<input name="url_confirm" tabindex="-1" autocomplete="off"></label></div>
     <p class="form__note form__wide">Fields marked <b class="req">*</b> are required.</p>
     <label><span>Full name <b class="req" aria-hidden="true">*</b></span><input name="Name" required autocomplete="name"></label>
     <label><span>Phone <b class="req" aria-hidden="true">*</b></span><input name="Phone" type="tel" required autocomplete="tel"></label>
     <label><span>Email <b class="req" aria-hidden="true">*</b></span><input name="Email" type="email" required autocomplete="email"></label>
     <label>Position of interest<input name="Position" placeholder="For example, civil engineer"></label>
     <label>Years of experience<input name="Experience" inputmode="numeric"></label>
-    <label class="form__wide">Key skills<textarea name="Key skills" rows="4"></textarea></label>
-    <button class="btn btn--primary" type="submit">Prepare application email</button>
+    <label><span>CV, PDF or Word, up to 5 MB <b class="req" aria-hidden="true">*</b></span><input name="CV" type="file" required accept=".pdf,.doc,.docx"></label>
+    <label class="form__wide">Key skills<textarea name="Skills" rows="4"></textarea></label>
+    <button class="btn btn--primary" type="submit">Send application</button>
     <p class="form__status form__wide" role="status"></p>
   </form>
-  <aside class="aside"><h2>Attach your CV</h2><p>This opens your email app with your details filled in. Attach your
-  CV before sending.</p><p>Or email it directly to <a href="mailto:{EMAIL}">{EMAIL}</a>.</p></aside>
+  <aside class="aside"><h2>Prefer email?</h2><p>You can also send your CV directly to
+  <a href="mailto:{EMAIL}">{EMAIL}</a>.</p></aside>
 </div>''', "Apply"),
 ))
 
@@ -310,7 +313,9 @@ PAGES.append(page(
     "contact", "Contact Us", "Contact MAINI in Gurgaon: phone, email, address and enquiry form.",
     hero("Contact us", "Tell us what you’re building and we’ll help you choose the right system.", "Contact"),
     section(f'''<div class="formwrap">
-  <form class="form" data-mail="{EMAIL}" data-subject="Website enquiry">
+  <form class="form" action="send.php" method="post" data-mail="{EMAIL}">
+    <input type="hidden" name="form" value="enquiry">
+    <div class="form__trap" aria-hidden="true"><label>Leave this empty<input name="url_confirm" tabindex="-1" autocomplete="off"></label></div>
     <p class="form__note form__wide">Fields marked <b class="req">*</b> are required.</p>
     <label><span>Full name <b class="req" aria-hidden="true">*</b></span><input name="Name" required autocomplete="name"></label>
     <label>Company<input name="Company" autocomplete="organization"></label>
@@ -319,7 +324,7 @@ PAGES.append(page(
     <label class="form__wide">I’m interested in<select name="Interest"><option value="">General enquiry</option>
       {"".join(f"<option>{n}</option>" for n in _ABOUT)}</select></label>
     <label class="form__wide"><span>Project details <b class="req" aria-hidden="true">*</b></span><textarea name="Message" rows="5" required></textarea></label>
-    <button class="btn btn--primary" type="submit">Prepare enquiry email</button>
+    <button class="btn btn--primary" type="submit">Send enquiry</button>
     <p class="form__status form__wide" role="status"></p>
   </form>
   <aside class="aside">

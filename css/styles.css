@@ -1,4 +1,5 @@
 :root {
+  --error: #b3261e;
   --blue: #1e65a3;
   --navy: #0d2237;
   --orange: #f28c28;
@@ -60,11 +61,11 @@ p { margin: 0 0 1.2em; }
 .topbar a:hover { color: var(--orange); }
 .header { position: sticky; top: 0; z-index: 50; background: var(--navy); color: #fff; border-bottom: 3px solid var(--orange); box-shadow: 0 10px 30px rgb(8 24 39 / .18); }
 .header__bar { position: relative; display: flex; align-items: stretch; justify-content: space-between; height: 80px; gap: 1rem; }
-/* White plate for the black logo lettering, bleeding to the screen edge with a slanted end. */
+/* White plate behind the logo, bleeding to the screen edge with a slanted end. */
 .logo { position: relative; display: flex; align-items: center; padding-right: 2.4rem; background: #fff; }
 .logo::before { content: ""; position: absolute; inset: 0 calc(100% - 1px) 0 auto; width: 50vw; background: #fff; }
-.logo::after { content: ""; position: absolute; top: 0; bottom: 0; left: calc(100% - 1px); width: 28px; background: #fff; clip-path: polygon(0 0, 100% 0, 0 100%); }
-.logo img { width: 117px; height: 60px; }
+.logo::after { content: ""; position: absolute; top: 0; bottom: 0; left: calc(100% - 2px); width: 28px; background: #fff; clip-path: polygon(0 0, 100% 0, 0 100%); }
+.logo img { width: 113px; height: 60px; }
 .nav { display: flex; align-items: stretch; gap: 1.25rem; }
 .nav__list { display: flex; align-items: stretch; }
 .nav__list > li { display: flex; }

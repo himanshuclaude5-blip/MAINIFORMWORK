@@ -49,7 +49,7 @@ def build():
         "file": "index.html",
         "title": "MAINI Formwork | Formwork and Scaffolding Manufacturer, India",
         "description": "MAINI designs, manufactures and supplies aluminium formwork, infrastructure "
-                       "formwork and scaffolding systems. Over 35 years, from Gurgaon, India.",
+                       "formwork and scaffolding systems. Over 40 years, from Gurgaon, India.",
         "body": home,
     }]
     pages += pages_products.PAGES + pages_company.PAGES

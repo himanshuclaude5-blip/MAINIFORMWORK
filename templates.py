@@ -9,8 +9,6 @@ ASSETS = "assets/"
 # The two PDFs have not been downloaded yet, so they still come from the old site.
 DOCS = "https://mainiformwork.com/wp-content/uploads/"
 
-PHONE_LINK = "tel:+911246944000"
-PHONE = "+91 124 694 4000"
 EMAIL = "info@mcepl.com"
 
 PRODUCT_GROUPS = [
@@ -100,7 +98,6 @@ def _footer():
       <div>
         <h2>Contact</h2>
         <ul>
-          <li><a href="{PHONE_LINK}">{PHONE}</a></li>
           <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
           <li><a href="contact.html">Enkay Global, Udyog Vihar, Gurgaon</a></li>
         </ul>
@@ -141,9 +138,8 @@ def document(page):
 
   <section class="topbar" aria-label="Contact details">
     <div class="wrap topbar__row">
-      <p>Formwork &amp; scaffolding for more than 35 years</p>
+      <p>Formwork &amp; scaffolding for more than 40 years</p>
       <ul>
-        <li><a href="{PHONE_LINK}">{PHONE}</a></li>
         <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
       </ul>
     </div>
@@ -153,11 +149,6 @@ def document(page):
     <div class="wrap header__bar">
       <a class="logo" href="index.html">
         <img src="{ASSETS}maini-logo.png" alt="MAINI" width="113" height="60">
-      </a>
-
-      <a class="header__call" href="{PHONE_LINK}" aria-label="Call {PHONE}">
-        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.600 21 3 13.400 3 4c0-.6.4-1 1-1h3.500c.6 0 1 .4 1 1 0 1.3.2 2.500.6 3.600.1.3 0 .7-.2 1z"/></svg>
-        Call
       </a>
 
       <button class="burger" type="button" aria-expanded="false" aria-controls="nav">
@@ -196,7 +187,7 @@ def hero(title, lead, crumb, photo=None, alt="", quote=None, fit="cover", focus=
     button = ""
     if quote is not None:
         button = (f'<div class="actions"><a class="btn btn--primary" href="contact.html?about={quote}">'
-                  f'Get a quote</a><a class="btn btn--light" href="{PHONE_LINK}">Call {PHONE}</a></div>')
+                  f'Get a quote</a></div>')
     # `focus` keeps the subject in frame when a tall photo is cropped.
     aim = f' style="--focus: {focus}"' if focus else ""
     picture = (f'<figure class="phero__media phero__media--{fit}"{aim}>{img(photo, alt, eager=True)}</figure>'
@@ -310,14 +301,13 @@ def related(slugs):
     return section(f'<ul class="related">{links}</ul>', "Related systems", tint=True)
 
 
-def cta(title="Tell us what you’re building", text="Send us your drawings or call our corporate office.", about=""):
+def cta(title="Tell us what you’re building", text="Send us your drawings or email our corporate office.", about=""):
     query = f"?about={about}" if about else ""
     return f'''<section class="cta">
   <div class="wrap cta__row">
     <div><h2>{title}</h2><p>{text}</p></div>
     <div class="actions">
       <a class="btn btn--dark" href="contact.html{query}">Send an enquiry</a>
-      <a class="btn btn--outline" href="{PHONE_LINK}">Call {PHONE}</a>
     </div>
   </div>
 </section>'''

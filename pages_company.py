@@ -4,7 +4,7 @@ from html import escape
 from pathlib import Path
 
 from gallery_captions import CAPTIONS
-from templates import (ASSETS, DOCS, EMAIL, PHONE, PHONE_LINK, PRODUCT_GROUPS, cta, facts, features, hero, page,
+from templates import (ASSETS, DOCS, EMAIL, PRODUCT_GROUPS, cta, facts, features, hero, page,
                        section, shots, split, ticks)
 
 PAGES = []
@@ -13,12 +13,12 @@ _ROOT = Path(__file__).parent / ASSETS
 # ---------------------------------------------------------------- about
 PAGES.append(page(
     "about", "About Ajay Maini Group",
-    "For over 35 years, MAINI Scaffold Systems and MAINI Construction Equipments have supplied formwork and scaffolding.",
+    "For over 40 years, MAINI Scaffold Systems and MAINI Construction Equipments have supplied formwork and scaffolding.",
     hero("Ajay Maini Group",
-         "For more than 35 years, MAINI Scaffold Systems and Maini Construction Equipments Pvt. Ltd. have been "
+         "For more than 40 years, MAINI Scaffold Systems and Maini Construction Equipments Pvt. Ltd. have been "
          "names to know in scaffolding and formwork.", "About", "2023/10/1.jpg",
          "MAINI factories, office and design team"),
-    facts([("35+", "Years in scaffolding and formwork"), ("2008", "Aluminium formwork launched"),
+    facts([("40+", "Years in scaffolding and formwork"), ("2008", "Aluminium formwork launched"),
            ("100+", "Active aluminium formwork sites"), ("R&amp;D", "In-house research and development team")]),
     section('<ol class="steps">'
             '<li><h3>Infrastructure roots</h3><p>Multiple projects in specialised, tailor-made steel formwork for '
@@ -310,7 +310,7 @@ _MAP_HQ = ("https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3505.946460515
            "!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d19719f6d1b35%3A0xff6157c656ccb25f!2sENKAY"
            "%20GLOBAL!5e0!3m2!1sen!2sin!4v1674480011814!5m2!1sen!2sin")
 PAGES.append(page(
-    "contact", "Contact Us", "Contact MAINI in Gurgaon: phone, email, address and enquiry form.",
+    "contact", "Contact Us", "Contact MAINI in Gurgaon: email, address and enquiry form.",
     hero("Contact us", "Tell us what you’re building and we’ll help you choose the right system.", "Contact"),
     section(f'''<div class="formwrap">
   <form class="form" action="send.php" method="post" data-mail="{EMAIL}">
@@ -331,7 +331,7 @@ PAGES.append(page(
     <h2>Corporate office</h2>
     <p>Maini Construction Equipments Pvt. Ltd.<br>Enkay Global, 6th Floor, Plot No. 150,<br>Phase-I, Sector-20, Udyog
     Vihar,<br>Gurgaon, Haryana 122016</p>
-    <p><a href="{PHONE_LINK}">{PHONE}</a><br><a href="mailto:{EMAIL}">{EMAIL}</a></p>
+    <p><a href="mailto:{EMAIL}">{EMAIL}</a></p>
     <p><a class="textlink" href="https://www.google.com/maps/search/?api=1&amp;query=Mohan+Cooperative+Industrial+Estate+Mathura+Road+New+Delhi">Mathura Road, New Delhi location on the map</a></p>
   </aside>
 </div>''', "Send an enquiry"),

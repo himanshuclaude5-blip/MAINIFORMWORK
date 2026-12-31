@@ -235,3 +235,13 @@ tbody tr:nth-child(even) { background: var(--tint); }
   .phero + .section .wrap:has(> .ticks + .table-wrap) > .ticks { columns: auto; margin: 0; }
   .phero + .section .wrap > .ticks + .table-wrap { margin-top: 0; }
 }
+
+/* Home page: enquiry form beside the contact details. */
+.formcard { padding: clamp(1.1rem, 2.5vw, 2rem); background: #fff; color: var(--ink); border-radius: var(--radius); box-shadow: 0 18px 40px rgb(8 24 39 / .18); }
+.cta--form address { margin-top: 1.75rem; padding: 1.25rem 0 0; border-left: 0; border-top: 2px solid rgb(13 34 55 / .35); }
+@media (min-width: 861px) {
+  .cta--form .cta__grid { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: start; }
+}
+
+/* The coupler renders are only 125px wide: let the banner one grow to about twice that, or it looks lost. */
+.phero__media--contain img[src*="thumb38"] { object-fit: contain; padding: 2rem 25%; }

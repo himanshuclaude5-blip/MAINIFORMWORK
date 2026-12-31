@@ -194,22 +194,38 @@
       </div>
     </section>
 
-    <section class="cta" id="contact">
+    <section class="cta cta--form" id="contact">
       <div class="wrap cta__grid">
         <div>
           <h2>Tell us what you’re building</h2>
-          <p>Send us your drawings or email our corporate office.</p>
+          <p>Send us your details here, or email our corporate office with your drawings.</p>
           <div class="actions">
             <a class="btn btn--dark" href="mailto:info@mcepl.com">Email info@mcepl.com</a>
           </div>
+          <address>
+            <strong>Corporate office</strong>
+            Maini Construction Equipments Pvt. Ltd.<br>
+            Enkay Global, 6th Floor, Plot No. 150,<br>
+            Phase-I, Sector-20, Udyog Vihar,<br>
+            Gurgaon, Haryana 122016
+          </address>
         </div>
-        <address>
-          <strong>Corporate office</strong>
-          Maini Construction Equipments Pvt. Ltd.<br>
-          Enkay Global, 6th Floor, Plot No. 150,<br>
-          Phase-I, Sector-20, Udyog Vihar,<br>
-          Gurgaon, Haryana 122016
-        </address>
+        <div class="formcard">
+          <form class="form" action="send.php" method="post" data-mail="info@mcepl.com">
+    <input type="hidden" name="form" value="enquiry">
+    <div class="form__trap" aria-hidden="true"><label>Leave this empty<input name="url_confirm" tabindex="-1" autocomplete="off"></label></div>
+    <p class="form__note form__wide">Fields marked <b class="req">*</b> are required.</p>
+    <label><span>Full name <b class="req" aria-hidden="true">*</b></span><input name="Name" required autocomplete="name"></label>
+    <label>Company<input name="Company" autocomplete="organization"></label>
+    <label><span>Phone <b class="req" aria-hidden="true">*</b></span><input name="Phone" type="tel" required autocomplete="tel"></label>
+    <label><span>Email <b class="req" aria-hidden="true">*</b></span><input name="Email" type="email" required autocomplete="email"></label>
+    <label class="form__wide">I’m interested in<select name="Interest"><option value="">General enquiry</option>
+      <option>Infrastructure formwork</option><option>Aluminium formwork</option><option>Table form</option><option>Column formwork</option><option>Decking system</option><option>Metriforms and dropheads</option><option>Cuplock scaffolding</option><option>Quickwedge scaffolding</option><option>Ring lock system</option><option>H frames and APS unit</option><option>Adjustable props and spans</option><option>Rebar couplers</option><option>Accessories</option><option>Boiler maintenance</option><option>Panel refurbishment</option><option>Design service</option><option>Site supervision</option><option>Technical support</option></select></label>
+    <label class="form__wide"><span>Project details <b class="req" aria-hidden="true">*</b></span><textarea name="Message" rows="5" required></textarea></label>
+    <button class="btn btn--primary" type="submit">Send enquiry</button>
+    <p class="form__status form__wide" role="status"></p>
+  </form>
+        </div>
       </div>
     </section>
   

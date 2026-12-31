@@ -386,11 +386,12 @@ PAGES.append(page(
     "MAINI standard and transition rebar couplers with self-aligning taper threads.",
     hero("Rebar couplers",
          "Self-aligning taper-threaded couplers that let spliced bars behave as one continuous bar in tension, "
-         "compression and stress reversal.", "Products", quote="Rebar couplers"),
+         "compression and stress reversal.", "Products", "2023/01/thumb38-e1674462720642.png",
+         "Threaded rebar couplers", quote="Rebar couplers", fit="contain"),
     section(parts([
-        ("Standard coupler", None,
+        ("Standard coupler", "2023/01/thumb37-e1674462545718.png",
          "Splices bars of the same diameter where one bar is free to move and rotate.", []),
-        ("Transition coupler", None,
+        ("Transition coupler", "2023/01/thumb38-e1674462720642.png",
          "Splices bars of different diameters where one bar can be rotated.", []),
     ])),
     section(features([

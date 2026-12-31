@@ -305,14 +305,7 @@ PAGES.append(page(
 # ---------------------------------------------------------------- contact
 _ABOUT = [name.replace("&amp;", "and") for _, group in PRODUCT_GROUPS for _, name in group] + [
     "Boiler maintenance", "Panel refurbishment", "Design service", "Site supervision", "Technical support"]
-_MAP_HQ = ("https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3505.9464605158323!2d77.0816823!3d28.5112585"
-           "!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d19719f6d1b35%3A0xff6157c656ccb25f!2sENKAY"
-           "%20GLOBAL!5e0!3m2!1sen!2sin!4v1674480011814!5m2!1sen!2sin")
-PAGES.append(page(
-    "contact", "Contact Us", "Contact MAINI in Gurgaon: email, address and enquiry form.",
-    hero("Contact us", "Tell us what you’re building and we’ll help you choose the right system.", "Contact"),
-    section(f'''<div class="formwrap">
-  <form class="form" action="send.php" method="post" data-mail="{EMAIL}">
+ENQUIRY_FORM = f'''<form class="form" action="send.php" method="post" data-mail="{EMAIL}">
     <input type="hidden" name="form" value="enquiry">
     <div class="form__trap" aria-hidden="true"><label>Leave this empty<input name="url_confirm" tabindex="-1" autocomplete="off"></label></div>
     <p class="form__note form__wide">Fields marked <b class="req">*</b> are required.</p>
@@ -325,7 +318,15 @@ PAGES.append(page(
     <label class="form__wide"><span>Project details <b class="req" aria-hidden="true">*</b></span><textarea name="Message" rows="5" required></textarea></label>
     <button class="btn btn--primary" type="submit">Send enquiry</button>
     <p class="form__status form__wide" role="status"></p>
-  </form>
+  </form>'''
+_MAP_HQ = ("https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3505.9464605158323!2d77.0816823!3d28.5112585"
+           "!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d19719f6d1b35%3A0xff6157c656ccb25f!2sENKAY"
+           "%20GLOBAL!5e0!3m2!1sen!2sin!4v1674480011814!5m2!1sen!2sin")
+PAGES.append(page(
+    "contact", "Contact Us", "Contact MAINI in Gurgaon: email, address and enquiry form.",
+    hero("Contact us", "Tell us what you’re building and we’ll help you choose the right system.", "Contact"),
+    section(f'''<div class="formwrap">
+  {ENQUIRY_FORM}
   <aside class="aside">
     <h2>Corporate office</h2>
     <p>Maini Construction Equipments Pvt. Ltd.<br>Enkay Global, 6th Floor, Plot No. 150,<br>Phase-I, Sector-20, Udyog

@@ -45,6 +45,7 @@ def add_sizes(html):
 
 def build():
     home = (ROOT / "src" / "home.html").read_text(encoding="utf-8").replace("{U}", ASSETS)
+    home = home.replace("{ENQUIRY_FORM}", pages_company.ENQUIRY_FORM)
     pages = [{
         "file": "index.html",
         "title": "MAINI Formwork | Formwork and Scaffolding Manufacturer, India",

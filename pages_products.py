@@ -193,8 +193,8 @@ PAGES.append(page(
     "MAINI Ringlock modular scaffolding for heavy-duty access and support, hot-dip galvanised.",
     hero("Ring lock system",
          "Modular, multidirectional scaffolding with discs welded every 50 cm. Ledgers, transoms and braces "
-         "lock on with cast heads and wedges, for a very rigid joint.", "Products", "2023/10/boiler.jpg",
-         "Tall access scaffold with stair tower", quote="Ring lock system", focus="center 35%"),
+         "lock on with cast heads and wedges, for a very rigid joint.", "Products", "2026/12/aluminium-formwork-floor.jpg",
+         "Aluminium formwork set up on a building floor", quote="Ring lock system"),
     section(features([
         ("Heavy duty", "Suited to industrial work, birdcage scaffolds and special structures needing more capacity."),
         ("Fewer parts", "A logical wedge-lock assembly with no loose components to lose or maintain."),
@@ -422,7 +422,7 @@ PAGES.append(page(
     "Access scaffold systems for 25 MW to 800 MW boilers, with erection, dismantling and supervision.",
     hero("Boiler maintenance",
          "Access scaffolding planned, designed, manufactured and supplied for boiler work, with erection, "
-         "dismantling and supervision.", "Services", "2023/09/2.jpg", "Boiler scaffold with the project team",
+         "dismantling and supervision.", "Services", "2026/12/aluminium-formwork-floor.jpg", "Aluminium formwork set up on a building floor",
          quote="Boiler maintenance"),
     facts([("25–800 MW", "Boiler capacities covered"), ("4", "Industries: power, cement, oil and gas, buildings")]),
     section(features([
@@ -430,9 +430,10 @@ PAGES.append(page(
         ("Erection and dismantling", "We take on complete jobs, including materials."),
         ("Supervision", "We can also supervise your crews as they erect and dismantle."),
     ])),
-    section(shots([(f"2023/09/{n}.jpg", f"2023/09/{n}.jpg", c) for n, c in [
-        (1, "Factory trial assembly of a boiler scaffold"), (2, "Boiler scaffolding system handover"),
-        (4, "Completed boiler access scaffold")]]), "Our work", tint=True),
+    section(shots([(f, f, c) for f, c in [
+        ("2023/09/1.jpg", "Factory trial assembly of a boiler scaffold"),
+        ("2026/12/aluminium-formwork-floor.jpg", "Aluminium formwork set up on a building floor"),
+        ("2023/09/4.jpg", "Completed boiler access scaffold")]]), "Our work", tint=True),
     section(logos([("2023/09/2-2.png", "BHEL"), ("2023/09/3-2.png", "NTPC"), ("2023/09/4-2.png", "NCC Limited"),
                    ("2023/09/1-2.png", "NLC India"), ("2023/10/nspcl-270x90.png", "NSPCL")]),
             "Energy sector clients", "Clients"),

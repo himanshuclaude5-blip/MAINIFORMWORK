@@ -86,7 +86,7 @@ CAPTIONS = {
     '2023/09/2-1.jpg': 'Scaffolding along the full length of a block wall',
     '2023/09/3-1.jpg': 'Workers in helmets gathered in front of a scaffolded wall',
     '2023/09/1-1.jpg': 'Single-storey block building surrounded by scaffolding',
-    '2023/07/WhatsApp-Image-2023-07-17-at-4.04.54-PM-1-300x300.jpeg': 'Team posing in front of a tall flared boiler scaffold with platforms',
+    '2026/12/aluminium-formwork-floor.jpg': 'Aluminium formwork set up on a building floor',
     '2023/07/WhatsApp-Image-2023-07-17-at-4.04.54-PM-300x300.jpeg': 'Display scaffold carrying a model burner basket, with an information board',
     '2023/09/4-300x300.png': 'Tall flared scaffold with a central stair and top platform',
     '2023/09/Boiler-scaffolding-scaled-300x300.jpg': 'Design drawings above a photo of the finished boiler scaffold',

@@ -147,8 +147,7 @@ _W22 = "2023/09/WhatsApp-Image-2022-11-15-at-16.29."
 _INFRA = ["19-1", "19", "20-1", "20-2", "20-3", "20-4", "20-5", "20-6", "20-7", "20", "23-1", "23-2", "23-3",
           "23-4", "23-5", "23-6", "23-7", "23-8", "23-9", "23-10", "23-11", "23-12", "23-13", "23-14", "23-15",
           "23-16", "23"]
-_BOILER = ["2023/07/WhatsApp-Image-2023-07-17-at-4.04.54-PM-1-300x300.jpeg",
-           "2023/07/WhatsApp-Image-2023-07-17-at-4.04.54-PM-300x300.jpeg",
+_BOILER = ["2023/07/WhatsApp-Image-2023-07-17-at-4.04.54-PM-300x300.jpeg",
            "2023/09/4-300x300.png"]
 _SCAFFOLD = [f"2023/09/{n}-1.jpg" for n in (6, 5, 4, 2, 3, 1)]
 
@@ -183,7 +182,7 @@ def _tile(path):
 
 _GROUPS = [
     ("aluminium", "Aluminium formwork",
-     [f"2023/09/{i}_{_W}{t}-resized.jpg" for i, t in (x.split(":") for x in _ALUMINIUM.split())]),
+     [f"2023/09/{i}_{_W}{t}-resized.jpg" for i, t in (x.split(":") for x in _ALUMINIUM.split())] + ["2026/12/aluminium-formwork-floor.jpg"]),
     ("infrastructure", "Infrastructure", [f"{_W22}{n}-300x300.jpeg" for n in _INFRA]),
     ("scaffolding", "Scaffolding", _SCAFFOLD),
     ("boiler", "Boiler", _BOILER),
